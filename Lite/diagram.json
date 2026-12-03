@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "author": "Jamilya Bogatyroff",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -166.2, "left": 50.8, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": -172.2, "left": -336.6, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -134.6,
+      "left": 242.1,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "joystick1",
+      "top": -317.4,
+      "left": 389.4,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -428.86,
+      "left": 105.83,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "uno:GND.2", "bb1:bn.7", "black", [ "v0" ] ],
+    [ "pot1:GND", "bb1:tn.12", "black", [ "h0" ] ],
+    [ "pot1:VCC", "bb1:bp.12", "red", [ "h0" ] ],
+    [ "joystick1:VCC", "uno:5V", "red", [ "v172.8", "h-470.4" ] ],
+    [ "uno:GND.3", "joystick1:GND", "black", [ "v-213.3", "h528.4", "v-19.2" ] ],
+    [ "uno:A0", "joystick1:HORZ", "green", [ "v-261.3", "h384.2" ] ],
+    [ "uno:A1", "joystick1:VERT", "green", [ "v-290.1", "h365.1" ] ],
+    [ "uno:2", "joystick1:SEL", "green", [ "v-59.6", "h298.1" ] ],
+    [ "oled1:GND", "uno:GND.2", "black", [ "v0" ] ],
+    [ "oled1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "oled1:SCL", "uno:A5", "green", [ "v0" ] ],
+    [ "oled1:SDA", "uno:A4", "green", [ "v0" ] ],
+    [ "pot1:GND", "bb1:19t.b", "", [ "$bb" ] ],
+    [ "pot1:SIG", "bb1:19t.c", "", [ "$bb" ] ],
+    [ "pot1:VCC", "bb1:19t.d", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
